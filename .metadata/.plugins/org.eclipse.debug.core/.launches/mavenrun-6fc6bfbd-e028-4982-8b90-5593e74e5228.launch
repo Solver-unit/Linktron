@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="org.eclipse.m2e.Maven2LaunchConfigurationType">
+    <booleanAttribute key="M2_BATCH" value="false"/>
+    <stringAttribute key="M2_GOALS" value="-U archetype:generate"/>
+    <listAttribute key="M2_PROPERTIES">
+        <listEntry value="archetypeGroupId=org.apache.maven.archetypes"/>
+        <listEntry value="archetypeArtifactId=maven-archetype-quickstart"/>
+        <listEntry value="archetypeVersion=1.1"/>
+        <listEntry value="groupId=api"/>
+        <listEntry value="artifactId=data-app"/>
+        <listEntry value="version=0.0.1-SNAPSHOT"/>
+        <listEntry value="package=api.data_app"/>
+        <listEntry value="outputDirectory=/home/adrian/Documents/Faculdade/Aulas/Programação orientada a objeto/Linktron"/>
+    </listAttribute>
+    <booleanAttribute key="M2_SAVE_BEFORE_LAUNCH" value="false"/>
+    <stringAttribute key="org.eclipse.debug.core.terminate.timestamp" value="1795956243361"/>
+    <booleanAttribute key="org.eclipse.debug.ui.private" value="true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.WORKING_DIRECTORY" value="/tmp/m2e-archetypeGenerator675324206618903449"/>
+</launchConfiguration>
