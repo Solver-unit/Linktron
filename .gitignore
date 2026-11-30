@@ -1,0 +1,10 @@
+target/
+.env
+*.log
+reports/
+.idea/
+.classpath
+.project
+.settings/
+
+/.metadata/
