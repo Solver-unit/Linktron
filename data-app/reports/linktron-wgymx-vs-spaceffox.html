@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linktron comparison</title>
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 1100px;
+           margin: 2rem auto; padding: 0 1rem; color: #202124; }
+    .chart { min-height: 360px; margin: 1rem 0 2rem; }
+    li { margin: .35rem 0; }
+    .note { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Linktron: wgymx vs spaceffox</h1>
+  <p class="note">The percentage is an overlap estimate based on the
+  fetched top tracks and artist tags. It is not a prediction of whether
+  either person will like a song.</p>
+
+  <h2>Tag comparison</h2>
+  <div id="tagChart" class="chart"></div>
+
+  <h2>Overlap scores</h2>
+  <div id="scoreChart" class="chart"></div>
+
+  <h2>Shared top tracks</h2>
+  <ul><li>Tak — PPPP (feat. Hatsune Miku, Kasane Teto)</li><li>TRAP CHICK — Execution Clap</li></ul>
+
+  <h2>Loved tracks</h2>
+  <h3>wgymx</h3> <p>Not enough data available.</p>
+  <h3>spaceffox</h3> <ul><li>Aiobahn +81 — 天天天国地獄国</li><li>Camellia — MEGA TSKR</li><li>NEEDY GIRL OVERDOSE — INTERNET OVERDOSE</li><li>VocaloKAT — Affection Addiction</li><li>はろける — LET.ME.OUT. (feat. HATSUNE MIKU &amp; KASANE TETO)</li><li>はろける — Teto the 31st (feat. KASANE TETO &amp; Ui)</li></ul>
+
+  <h2>Least played in the fetched top-track sample</h2>
+  <h3>wgymx</h3> <ul><li>Adust Rain — Magus Night (Album ver) (1307 plays)</li><li>Adust Rain — Joker&#39;s Cranberrybox (1310 plays)</li><li>Adust Rain — TRAUMATIC SYNDROME -Lenboxx Remix- (1313 plays)</li><li>Adust Rain — Perceived Notions Between You And Me -situation report cover- (1318 plays)</li><li>Adust Rain — Retroscope (1318 plays)</li><li>Zemeth — LACRIMOSA MORTIS (1319 plays)</li><li>Adust Rain — psychology (1328 plays)</li><li>Adust Rain — Pretty Pretty Dark (1339 plays)</li><li>KAQRIYOTERROR — BWG (1339 plays)</li><li>A-One — U.N. Owen Was Her? feat. HIKO (1353 plays)</li></ul>
+  <h3>spaceffox</h3> <ul><li>ぴーなた — Acute Love Addiction (feat. KASANE TETO) (188 plays)</li><li>rusino — Looping the Rooms (199 plays)</li><li>NEEDY GIRL OVERDOSE — INTERNET YAMERO (208 plays)</li><li>Tommy. — angel trigger (209 plays)</li><li>Vane Lily — Harlequin Contraption (210 plays)</li><li>Amala — Dadadadadaru (211 plays)</li><li>Dada — sandbag (feat. KASANE TETO &amp; Una Otomachi) (216 plays)</li><li>柊マグネタイト — Zako (217 plays)</li><li>Epiaeon — FLOP ERA (218 plays)</li><li>Jamie Paige — ROT FOR CLOUT (218 plays)</li></ul>
+
+  <h2>Compatible song candidates</h2>
+  <p class="note">Exact shared tracks are strongest matches.
+  Other candidates are top tracks by an artist also present in the
+  other user's top-track sample. This is a simple heuristic.</p>
+  <ul><li>Tak — PPPP (feat. Hatsune Miku, Kasane Teto)</li><li>TRAP CHICK — Execution Clap</li><li>Tommy. — chimera trigger</li></ul>
+
+  <script>
+    const payload = {"tagRows":[["Tag","wgymx","spaceffox"],["scenecore",14.0,0.0],["japanese",8.0,18.0],["vocaloid",7.0,11.0],["symphonic black metal",7.0,0.0],["hyperpop",7.0,0.0],["touhou",7.0,8.0],["trip-hop",7.0,0.0],["pop",7.0,1.0],["melodic death metal",6.0,0.0],["scene",5.0,0.0],["rave",5.0,0.0],["black metal",3.0,0.0],["japan",0.0,8.0],["j-pop",3.0,8.0],["turkish",0.0,8.0],["arranger",0.0,8.0],["ska",0.0,8.0],["rock",0.0,6.0],["ska punk",0.0,4.0],["korean",0.0,3.0]],"scoreRows":[["Measure","Overlap %"],["Taste tags",21],["Top tracks",2],["Combined estimate",12]]};
+    google.charts.load('current', {packages:['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+      if (payload.tagRows.length > 1) {
+        const tagData = google.visualization.arrayToDataTable(payload.tagRows);
+        new google.visualization.BarChart(
+          document.getElementById('tagChart')
+        ).draw(tagData, {
+          title: 'Relative tag weights (normalized %)',
+          bars: 'horizontal',
+          hAxis: {minValue: 0, maxValue: 100},
+          height: Math.max(360, payload.tagRows.length * 35)
+        });
+      } else {
+        document.getElementById('tagChart').textContent =
+          'Not enough tag data for a chart.';
+      }
+
+      const scoreData =
+        google.visualization.arrayToDataTable(payload.scoreRows);
+      new google.visualization.BarChart(
+        document.getElementById('scoreChart')
+      ).draw(scoreData, {
+        title: 'Overlap estimate',
+        legend: {position: 'none'},
+        hAxis: {minValue: 0, maxValue: 100},
+        height: 300
+      });
+    }
+  </script>
+</body>
+</html>

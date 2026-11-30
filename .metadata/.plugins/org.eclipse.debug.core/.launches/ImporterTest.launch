@@ -14,7 +14,7 @@
         <mapEntry key="MYSQL_URL" value="jdbc:mysql://localhost:3306/Linktron"/>
         <mapEntry key="MYSQL_USER" value="Project_linktron"/>
     </mapAttribute>
-    <stringAttribute key="org.eclipse.debug.core.terminate.timestamp" value="1795979886573"/>
+    <stringAttribute key="org.eclipse.debug.core.terminate.timestamp" value="1795987780895"/>
     <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
     <booleanAttribute key="org.eclipse.jdt.launching.ATTR_EXCLUDE_TEST_CODE" value="true"/>
     <booleanAttribute key="org.eclipse.jdt.launching.ATTR_SHOW_CODEDETAILS_IN_EXCEPTION_MESSAGES" value="true"/>
