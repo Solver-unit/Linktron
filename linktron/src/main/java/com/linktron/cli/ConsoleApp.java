@@ -63,4 +63,26 @@ public final class ConsoleApp {
             }
         }
     }
+    private void openReport(Path report) {
+        try {
+            if (Desktop.isDesktopSupported()) {
+                Desktop desktop = Desktop.getDesktop();
+                if (desktop.isSupported(Desktop.Action.BROWSE)) {
+                    desktop.browse(report.toUri());
+                    return;
+                }
+            }
+
+            if (System.getProperty("os.name").toLowerCase().contains("linux")) {
+                new ProcessBuilder("xdg-open", report.toString()).start();
+                return;
+            }
+
+            System.out.println("Open the report manually: " + report);
+        } catch (Exception exception) {
+            System.out.println("Could not open a browser automatically.");
+            System.out.println("Open the report manually: " + report);
+        }
+    }
+
 }

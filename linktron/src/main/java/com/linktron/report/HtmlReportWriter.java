@@ -55,8 +55,22 @@ public final class HtmlReportWriter {
                 escape(report.second().username()), list(report.secondLeastPlayed()),
                 chartData
             );
+        
+        String firstName = report.first().username();
+        String secondName = report.second().username();
+        String pairTitle = escape(firstName) + " × " + escape(secondName);
 
-        Path file = Path.of("reports", "comparison.html").toAbsolutePath();
+        html = html
+            .replace("<title>Linktron comparison</title>",
+                     "<title>" + pairTitle + " | Linktron</title>")
+            .replace("<h1>Music comparison</h1>",
+                     "<h1>" + pairTitle + "</h1>");
+
+
+        String filename = safeFilePart(firstName) + "_vs_"
+        				+ safeFilePart(secondName) + ".html";
+        Path file = Path.of("reports", filename).toAbsolutePath();
+
         Files.writeString(file, html);
         return file;
     }
@@ -77,5 +91,9 @@ public final class HtmlReportWriter {
         return text.replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace("\"", "&quot;")
             .replace("'", "&#39;");
+    }
+    private String safeFilePart(String username) {
+        String safe = username.replaceAll("[^A-Za-z0-9._-]", "_");
+        return safe.isBlank() ? "user" : safe;
     }
 }
