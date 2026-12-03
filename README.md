@@ -80,3 +80,21 @@ A: This is a open source and open to use simple software made to share and compa
 
 - What if i only have a spotify account and want to use Linktron?
 A: ListenBrainz has a Spotify importation tool here(https://listenbrainz.org/settings/import/)
+
+# Media
+
+Class Diagram:
+
+/Media/ClassDiagram.png
+
+Relationship Diagram:
+
+/Media/LinktronRelationshipDiagram.png
+
+Eclipse:
+
+/Media/LinktronEclipse.png
+
+DBeaver:
+
+/MediaLinktronDBeaver.png
