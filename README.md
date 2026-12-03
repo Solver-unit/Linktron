@@ -89,12 +89,12 @@ Class Diagram:
 
 Relationship Diagram:
 
-/Media/LinktronRelationshipDiagram.png
+![(RelationshipDiagram)](/Media/LinktronRelationshipDiagram.png)
 
 Eclipse:
 
-/Media/LinktronEclipse.png
+![(EclipseScreenshot)](/Media/LinktronEclipse.png)
 
 DBeaver:
 
-/MediaLinktronDBeaver.png
+![(DBeaverScreenshot)](/MediaLinktronDBeaver.png)
