@@ -85,7 +85,7 @@ A: ListenBrainz has a Spotify importation tool here(https://listenbrainz.org/set
 
 Class Diagram:
 
-[/Media/ClassDiagram.png](https://github.com/Solver-unit/Linktron/blob/main/Media/ClassDiagram.png?raw=true)
+![(ClassDiagram)](/Media/ClassDiagram.png)
 
 Relationship Diagram:
 
