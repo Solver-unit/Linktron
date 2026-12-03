@@ -7,18 +7,12 @@ import java.util.*;
 
 public final class RecommendationService {
     public List<Track> recommend(UserProfile first, UserProfile second, int limit) {
-        Set<String> secondKeys = new HashSet<>();
-        second.tracks().forEach(track -> secondKeys.add(track.key()));
-
-        Set<String> firstKeys = new HashSet<>();
-        first.tracks().forEach(track -> firstKeys.add(track.key()));
-
         List<Track> candidates = new ArrayList<>();
         first.tracks().stream()
-            .filter(track -> !secondKeys.contains(track.key()))
+            .filter(track -> second.tracks().stream().noneMatch(track::sameSong))
             .forEach(candidates::add);
         second.tracks().stream()
-            .filter(track -> !firstKeys.contains(track.key()))
+            .filter(track -> first.tracks().stream().noneMatch(track::sameSong))
             .forEach(candidates::add);
 
         candidates.sort(Comparator

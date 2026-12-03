@@ -23,9 +23,8 @@ public final class Database {
     }
 
     /**
-     * Creates the tables when missing and migrates an older linktron_users
-     * table (which only had "fetched_at") to the new timestamp columns.
-     * Safe to run on every start.
+     * Creates the tables when missing and upgrades older ones (new columns
+     * are added, nothing is deleted). Safe to run on every start.
      */
     public void initSchema() throws SQLException {
         try (Connection connection = getConnection();
@@ -40,7 +39,7 @@ public final class Database {
                 ) CHARACTER SET utf8mb4
                 """);
 
-            // --- migration for databases created by the old version ---
+            // --- migration for databases created by the oldest version ---
             if (!columnExists(connection, "linktron_users", "last_fetched_at")) {
                 if (columnExists(connection, "linktron_users", "fetched_at")) {
                     statement.executeUpdate("""
@@ -75,20 +74,42 @@ public final class Database {
                     artist_name VARCHAR(500) NOT NULL,
                     play_count INT NOT NULL,
                     loved BOOLEAN NOT NULL DEFAULT FALSE,
+                    album_name VARCHAR(500) NOT NULL DEFAULT '',
+                    cover_url VARCHAR(600) NOT NULL DEFAULT '',
+                    recording_mbid VARCHAR(40) NOT NULL DEFAULT '',
                     FOREIGN KEY (user_id) REFERENCES linktron_users(id)
                         ON DELETE CASCADE
                 ) CHARACTER SET utf8mb4
                 """);
+            addColumnIfMissing(connection, statement, "user_tracks", "album_name",
+                "VARCHAR(500) NOT NULL DEFAULT ''");
+            addColumnIfMissing(connection, statement, "user_tracks", "cover_url",
+                "VARCHAR(600) NOT NULL DEFAULT ''");
+            addColumnIfMissing(connection, statement, "user_tracks", "recording_mbid",
+                "VARCHAR(40) NOT NULL DEFAULT ''");
 
             statement.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS user_tags (
                     id BIGINT AUTO_INCREMENT PRIMARY KEY,
                     user_id BIGINT NOT NULL,
                     tag_name VARCHAR(255) NOT NULL,
+                    weight INT NOT NULL DEFAULT 1,
                     FOREIGN KEY (user_id) REFERENCES linktron_users(id)
                         ON DELETE CASCADE
                 ) CHARACTER SET utf8mb4
                 """);
+            addColumnIfMissing(connection, statement, "user_tags", "weight",
+                "INT NOT NULL DEFAULT 1");
+        }
+    }
+
+    private void addColumnIfMissing(Connection connection, Statement statement,
+                                    String table, String column, String definition)
+            throws SQLException {
+        if (!columnExists(connection, table, column)) {
+            // Names and definitions are fixed constants, not user input.
+            statement.executeUpdate(
+                "ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
         }
     }
 

@@ -20,17 +20,17 @@ public final class ConsoleApp {
 
     private static final String MENU = """
 
-        +--------------------------------------------------+
-        |                     LINKTRON                     |
-        |            ListenBrainz music comparison         |
-        +--------------------------------------------------+
-        |  1  Search & save a new user                     |
-        |  2  List saved users                             |
-        |  3  Compare two saved users                      |
-        |  4  Compare a saved user with a new user         |
-        |  5  Refresh a saved user from ListenBrainz       |
-        |  0  Exit                                         |
-        +--------------------------------------------------+
+        
+    			            LINKTRON \n
+          ListenBrainz music comparison         
+        
+        (1)  Search & save a new user
+        (2)  List saved users
+        (3)  Compare two saved users                     
+        (4)  Compare a saved user with a new user         
+        (5)  Refresh a saved user from ListenBrainz       
+        (0)  Exit                                         
+        
         """;
 
     private final InputReader input;
@@ -192,7 +192,7 @@ public final class ConsoleApp {
 
         System.out.println();
         System.out.println(first.username() + "  x  " + second.username());
-        System.out.println("------------------------------------");
+        System.out.println("\n");
         System.out.printf("Shared-tag similarity : %.1f%%%n",
             result.tagSimilarity() * 100);
         System.out.println("Shared tracks         : " + result.sharedTracks().size());

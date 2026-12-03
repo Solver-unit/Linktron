@@ -12,6 +12,13 @@ import java.util.List;
 import java.util.Optional;
 
 public final class ProfileService {
+    /**
+     * How many of a user's top recordings are read from ListenBrainz.
+     * The API keeps at most the top 1000; each 100 costs one request
+     * (about 1 second), so 200 is a good balance.
+     */
+    public static final int SAMPLE_SIZE = 200;
+
     private final ListenBrainzClient client;
     private final UserRepository users;
     private final TrackRepository tracks;
@@ -28,11 +35,11 @@ public final class ProfileService {
     /** Always calls the API, then saves (new user) or refreshes (saved user). */
     public UserProfile fetchAndStore(String username)
             throws IOException, InterruptedException, SQLException {
-        UserProfile profile = client.fetchProfile(username.trim(), 50);
+        UserProfile profile = client.fetchProfile(username.trim(), SAMPLE_SIZE);
 
         long userId = users.upsert(username);
         tracks.replaceProfileData(
-            userId, profile.tracks(), profile.tags()
+            userId, profile.tracks(), profile.tagWeights()
         );
 
         return profile;

@@ -3,7 +3,6 @@ package com.linktron.service;
 import com.linktron.model.*;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public final class ComparisonService {
     private final RecommendationService recommendationService;
@@ -23,11 +22,9 @@ public final class ComparisonService {
         double similarity = allTags.isEmpty()
             ? 0.0 : (double) sharedTags.size() / allTags.size();
 
-        Map<String, Track> secondTracks = second.tracks().stream()
-            .collect(Collectors.toMap(Track::key, track -> track, (a, b) -> a));
-
+        // Same song = same MusicBrainz recording id, or same artist + title.
         List<Track> sharedTracks = first.tracks().stream()
-            .filter(track -> secondTracks.containsKey(track.key()))
+            .filter(track -> second.tracks().stream().anyMatch(track::sameSong))
             .toList();
 
         Comparator<Track> byPlays = Comparator.comparingInt(Track::playCount);
