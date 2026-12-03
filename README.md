@@ -97,4 +97,4 @@ Eclipse:
 
 DBeaver:
 
-![(DBeaverScreenshot)](/MediaLinktronDBeaver.png)
+![(DBeaverScreenshot)](/Media/LinktronDBeaver.png)
