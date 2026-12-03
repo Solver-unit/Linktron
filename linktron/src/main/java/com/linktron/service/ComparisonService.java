@@ -36,9 +36,17 @@ public final class ComparisonService {
         List<Track> secondFavorites = second.tracks().stream()
             .sorted(byPlays.reversed()).limit(5).toList();
         List<Track> firstLeast = first.tracks().stream()
-            .sorted(byPlays).limit(5).toList();
+        	    .filter(track -> track.playCount() >= 0)
+        	    .sorted(byPlays)
+        	    .limit(5)
+        	    .toList();
+
         List<Track> secondLeast = second.tracks().stream()
-            .sorted(byPlays).limit(5).toList();
+        		.filter(track -> track.playCount() >= 0)
+        	    .sorted(byPlays)
+        	    .limit(5)
+        	    .toList();
+
 
         return new ComparisonReport(
             first, second, similarity, sharedTags, sharedTracks,

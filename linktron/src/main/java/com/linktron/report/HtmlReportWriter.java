@@ -79,10 +79,17 @@ public final class HtmlReportWriter {
         if (tracks.isEmpty()) return "<p>None found in the fetched sample.</p>";
         StringBuilder html = new StringBuilder("<ul>");
         for (Track track : tracks) {
-            html.append("<li>").append(escape(track.artist())).append(" — ")
-                .append(escape(track.name())).append(" (")
-                .append(track.playCount()).append(" plays")
-                .append(track.loved() ? ", loved" : "").append(")</li>");
+        	String playInfo = track.playCount() < 0
+        		    ? "play count unavailable"
+        		    : track.playCount() + " plays";
+
+        		html.append("<li>")
+        		    .append(escape(track.artist())).append(" — ")
+        		    .append(escape(track.name())).append(" (")
+        		    .append(playInfo)
+        		    .append(track.loved() ? ", loved" : "")
+        		    .append(")</li>");
+
         }
         return html.append("</ul>").toString();
     }

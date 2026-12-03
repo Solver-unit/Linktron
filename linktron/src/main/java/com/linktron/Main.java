@@ -1,6 +1,6 @@
 package com.linktron;
 
-import com.linktron.api.LastFmClient;
+import com.linktron.api.ListenBrainzClient;
 import com.linktron.cli.ConsoleApp;
 import com.linktron.cli.InputReader;
 import com.linktron.config.AppConfig;
@@ -14,8 +14,15 @@ public final class Main {
             AppConfig config = AppConfig.fromEnvironment();
             Database database = new Database(config);
 
+            // Creates the tables if they don't exist and upgrades the old
+            // linktron_users table (adds saved_at / last_fetched_at).
+            database.initSchema();
+
             var profileService = new ProfileService(
-                new LastFmClient(config.apiKey()),
+                new ListenBrainzClient(
+                    config.listenBrainzToken(),
+                    config.contact()
+                ),
                 new UserRepository(database),
                 new TrackRepository(database)
             );

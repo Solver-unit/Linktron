@@ -30,3 +30,14 @@ CREATE TABLE IF NOT EXISTS user_tags (
     CONSTRAINT fk_tag_user FOREIGN KEY (user_id)
         REFERENCES linktron_users(id) ON DELETE CASCADE
 );
+
+saved_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+last_fetched_at TIMESTAMP NULL,
+UNIQUE KEY uq_linktron_users_username (username)
+
+
+INSERT INTO linktron_users (username, last_fetched_at)
+VALUES (?, CURRENT_TIMESTAMP)
+ON DUPLICATE KEY UPDATE
+    last_fetched_at = CURRENT_TIMESTAMP
+

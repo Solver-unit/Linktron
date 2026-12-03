@@ -1,8 +1,13 @@
 package com.linktron.repository;
 
 import com.linktron.model.Track;
+import com.linktron.model.UserProfile;
+
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 
 public final class TrackRepository {
     private final Database database;
@@ -12,7 +17,7 @@ public final class TrackRepository {
     }
 
     public void replaceProfileData(
-            long userId, java.util.List<Track> tracks, Set<String> tags)
+            long userId, List<Track> tracks, Set<String> tags)
             throws SQLException {
         try (Connection connection = database.getConnection()) {
             connection.setAutoCommit(false);
@@ -53,6 +58,45 @@ public final class TrackRepository {
                 connection.setAutoCommit(true);
             }
         }
+    }
+
+    /** Rebuilds a UserProfile from the database, without calling the API. */
+    public UserProfile loadProfile(long userId, String username) throws SQLException {
+        List<Track> tracks = new ArrayList<>();
+        Set<String> tags = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+
+        try (Connection connection = database.getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT track_name, artist_name, play_count, loved
+                FROM user_tracks
+                WHERE user_id = ?
+                ORDER BY play_count DESC
+                """)) {
+                statement.setLong(1, userId);
+                try (ResultSet results = statement.executeQuery()) {
+                    while (results.next()) {
+                        tracks.add(new Track(
+                            results.getString("track_name"),
+                            results.getString("artist_name"),
+                            results.getInt("play_count"),
+                            results.getBoolean("loved")
+                        ));
+                    }
+                }
+            }
+
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT tag_name FROM user_tags WHERE user_id = ?")) {
+                statement.setLong(1, userId);
+                try (ResultSet results = statement.executeQuery()) {
+                    while (results.next()) {
+                        tags.add(results.getString("tag_name"));
+                    }
+                }
+            }
+        }
+
+        return new UserProfile(username, List.copyOf(tracks), tags);
     }
 
     private void deleteExisting(Connection connection, String table, long userId)
